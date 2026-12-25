@@ -333,7 +333,7 @@ document.addEventListener('click',async e=>{
  if(a=='add'){get(x).push(x=='j'?{id:uid(),a:'',t:now().toTimeString().slice(0,5),m:actor().n}:row());keep()}
  if(a=='del'){const[p,i]=x.split('|');const l=get(p),n=l.findIndex(x=>x.id==i);if(n>=0)l.splice(n,1);keep()}
  if(a=='save'){d.lock=true;d.by=actor().n+(actor().r=='o'?' (Owner)':' (Manager)');log(d,'Save · বিক্রি '+tk(calc(d).sale));keep();persist(d.date);toast('Save হয়েছে')}
- if(a=='edit'){d.lock=false;log(d,'সংশোধন');keep()}
+ if(a=='edit'){const i=S.ar.findIndex(v=>v.date==d.date);if(i>=0){if(me().r!='o')return toast('এই তারিখের শিট মুছে ফেলা হয়েছে। মালিককে রিস্টোর করতে বলুন');d=S.ar.splice(i,1)[0];d.arch=0;S.sh[d.date]=d}d.lock=false;log(d,'সংশোধন');keep()}
  if(a=='open'){load(x);tab=0}
  if(a=='hshare'){load(x);tab=2}
  if(a=='phone'){S.off=0;store();tick()}
